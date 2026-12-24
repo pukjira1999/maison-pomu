@@ -288,13 +288,13 @@ function closeMobileNav(restoreFocus = true) {
   if (restoreFocus) menuToggle.focus();
 }
 
-function openMobileNav() {
+function openMobileNav(focusFirstLink) {
   menuToggle.setAttribute("aria-expanded", "true");
   menuToggle.setAttribute("aria-label", "Close menu");
   mobileNav.hidden = false;
   mobileNav.setAttribute("aria-hidden", "false");
   mobileNav.classList.add("is-open");
-  mobileNav.querySelector("a")?.focus();
+  if (focusFirstLink) mobileNav.querySelector("a")?.focus();
 }
 
 closeDialogButton.addEventListener("click", closeDialog);
@@ -330,10 +330,11 @@ dialog.addEventListener("close", () => {
   document.body.classList.remove("dialog-open");
 });
 
-menuToggle.addEventListener("click", () => {
+menuToggle.addEventListener("click", (event) => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  if (isOpen) closeMobileNav();
-  else openMobileNav();
+  const moveFocus = event.detail === 0; // Keyboard or assistive activation
+  if (isOpen) closeMobileNav(moveFocus);
+  else openMobileNav(moveFocus);
 });
 
 mobileNav.querySelectorAll("a").forEach((link) => {
