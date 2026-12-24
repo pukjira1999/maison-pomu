@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#40291F">
+  <title>Maison Pomu — French Bakery &amp; Pastry Shop</title>
+  <meta name="description" content="Discover how Maison Pomu makes butter croissants, country sourdough and pear custard tarts. Explore our pastries, ingredients and serving ideas.">
+  <link rel="preload" href="assets/fonts/normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/croissant.webp" as="image">
+  <link rel="preload" href="assets/bakers-table.webp" as="image" media="(aspect-ratio > 11/10)">
+  <link rel="preload" href="assets/bakers-table-portrait.webp" as="image" media="(max-aspect-ratio:11/10)">
+  <link rel="stylesheet" href="styles.css?v=56">
+  <script src="script.js?v=33" defer></script>
+  <link rel="stylesheet" href="component/btn.css?v=3">
+  <script src="component/btn.js?v=3" defer></script>
+  <script src="croissant.js?v=17" defer></script>
+  <script src="journey.js?v=32" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute; width:0; height:0">
+    <symbol id="arrow" viewBox="0 0 36 20"><path d="M1 10h33M25 2l9 8-9 8"/></symbol>
+    <symbol id="wheat" viewBox="0 0 64 62">
+      <g id="stem"><path d="M32 59V16M32 18Q25 10 32 2Q39 10 32 18Z"/>
+      <path id="ear" d="M32 28Q22 26 22 16Q31 18 32 28ZM32 28Q42 26 42 16Q33 18 32 28Z"/>
+      <use href="#ear" y="10"/><use href="#ear" y="20"/></g>
+      <use href="#stem" transform="rotate(31 32 57) translate(6 13) scale(.81)"/>
+      <use href="#stem" transform="rotate(-31 32 57) translate(6 13) scale(.81)"/>
+    </symbol>
+  </svg>
+  <a href="#products" class="skip">Skip to products</a>
+  <header>
+    <a class="brand" href="#home" aria-label="Maison Pomu home">
+      <img src="assets/maison-pomu.svg" width="228" height="84" alt="Maison Pomu">
+    </a>
+    <nav class="desktop" aria-label="Main menu">
+      <a href="#pantry"><span>Ingredients</span></a>
+      <a href="#craft"><span>Our Craft</span></a>
+      <a href="#products"><span>Products</span></a>
+      <a href="#story"><span>Our Story</span></a>
+    </nav>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" aria-hidden="true" hidden>
+      <a href="#home">Home</a><a href="#pantry">Ingredients</a><a href="#craft">Our Craft</a>
+      <a href="#products">Products</a>
+      <a href="#story">Our Story</a><a href="#delivery">Bakery FAQs</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="journey" aria-labelledby="title">
+      <div class="exhibit">
+        <div class="worktop" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1 id="title">Butter <i>Croissant</i></h1>
+          <div class="hero-details">
+            <p>French butter in every layer.<br>Baked fresh each morning.</p>
+          </div>
+        </div>
+        <img class="cross-section" src="assets/croissant-cut.webp" width="1254" height="1254"
+             alt="A cut croissant showing its airy, buttery layers" draggable="false">
+        <div class="pastry" role="slider" aria-label="Rotate the croissant" aria-valuemin="-45" aria-valuemax="45" aria-valuenow="0" tabindex="0">
+          <canvas id="bake" aria-hidden="true"></canvas>
+          <svg viewBox="230 290 940 670" class="poster" aria-hidden="true">
+            <clipPath id="pastry-mask"><path d="M280 838 Q285 744 346 694 Q367 562 466 517 Q510 375 668 345 L721 362 L764 366 Q817 342 888 377 Q948 361 1048 364 Q1165 390 1091 504 Q1054 581 1018 600 Q977 706 936 726 Q907 767 882 814 Q833 829 745 824 Q691 861 630 846 L552 852 Q506 878 455 876 Q312 929 280 838Z"/></clipPath>
+            <image width="1254" height="1254" href="assets/croissant.webp" clip-path="url(#pastry-mask)"/>
+          </svg>
+        </div>
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <div class="caption">
+          <p class="layer-copy">We roll chilled butter into the dough, fold by fold.</p>
+          <p class="crumb-copy">A golden shell gives way to soft, airy layers.</p>
+        </div>
+        <div class="base">
+          <a class="scroll-cue" href="#pantry"><svg aria-hidden="true"><use href="#arrow"/></svg>Scroll down</a>
+          <span class="gesture"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M8 5C-2 8 0 16 16 16S34 8 24 5M13 12l4 4-4 3"/></svg>Drag to rotate</span>
+        </div>
+        <div class="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="pantry" aria-labelledby="pantry-title">
+      <div class="pantry-layout">
+        <div class="pantry-copy">
+          <h2 id="pantry-title">Our <i>Ingredients</i></h2>
+          <p class="lead">Those airy layers start with butter and flour.</p>
+          <dl class="ingredients-list">
+            <dt>French butter <i>84% milk fat</i></dt>
+            <dd>We fold thin sheets of butter into the dough. In the oven, steam lifts the layers apart.</dd>
+            <dt>French wheat flour <i>Type 55</i></dt>
+            <dd>Our T55 flour lets us roll the dough paper-thin while keeping each fold intact.</dd>
+            <dt>Sourdough starter <i>Fed daily</i></dt>
+            <dd>We feed our starter flour and water each day. It gives our country loaf a gentle tang.</dd>
+            <dt>Seasonal fruit <i>Pears</i></dt>
+            <dd>We fan slices of firm, fragrant pear over custard so they soften as the tart bakes.</dd>
+          </dl>
+        </div>
+        <figure class="pantry-photo">
+          <div class="pantry-flakes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <img src="assets/ingredients-still.webp" width="1254" height="1254" loading="lazy"
+               alt="French butter, a wooden bowl of wheat flour, a jar of sourdough starter and two pears">
+        </figure>
+      </div>
+    </section>
+
+    <section id="craft" aria-labelledby="craft-title">
+      <div class="craft-layout">
+        <div class="craft-intro">
+          <h2 id="craft-title">Our <i>Craft</i></h2>
+          <p class="lead">From the first scoop of flour to the morning bake.</p>
+        </div>
+        <div class="craft-photos" aria-hidden="true">
+          <img src="assets/mixing.webp" alt="" loading="lazy" class="current">
+          <img src="assets/fermentation.webp" alt="" loading="lazy">
+          <img src="assets/atelier.webp" alt="" loading="lazy">
+          <img src="assets/baking.webp" alt="" loading="lazy">
+        </div>
+        <ol class="steps">
+          <li class="current">
+            <h3>Mixing &amp; kneading</h3>
+            <p>We add the liquid a little at a time, then knead until a piece of dough stretches thin enough to let light through without tearing.</p>
+          </li>
+          <li>
+            <h3>Slow fermentation</h3>
+            <p>Our sourdough ferments in the cold for 24–48 hours. The long rest brings out the aroma of wheat and leaves a mild tang on the palate.</p>
+          </li>
+          <li>
+            <h3>Lamination</h3>
+            <p>For croissants, we wrap the dough around a sheet of cold butter. We roll, fold and chill it between turns to keep the layers separate.</p>
+          </li>
+          <li>
+            <h3>Baking</h3>
+            <p>Each morning we bake the croissants until the ridges turn deep gold. Cooling them on a wire rack lets steam escape and keeps the crust crisp.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="products" aria-labelledby="products-title">
+      <div class="menu-scene">
+        <div class="menu-bar">
+          <h2 id="products-title">Our <i>Products</i></h2>
+          <button type="button" id="menu-toggle" class="btn btn--melt" aria-controls="product-grid" aria-expanded="false">View all</button>
+        </div>
+        <div class="assortment">
+          <div class="pastry-fan"></div>
+          <button type="button" class="explore-pastries">Scroll to explore <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="showcase" inert aria-label="Pastry selection" role="region" aria-roledescription="carousel">
+          <div class="pastry-stage">
+            <div class="menu-flakes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3 class="pastry-name"><span></span> <i></i></h3>
+            <div class="pastry-wheel"></div>
+          </div>
+          <div class="menu-controls">
+            <button type="button" class="back" aria-label="Previous product"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="menu-count"></span>
+            <button type="button" class="next" aria-label="Next product"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="cycle" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          </div>
+          <div class="menu-info">
+            <div class="menu-copy"></div>
+            <div class="menu-actions">
+              <p class="menu-price"></p>
+              <button type="button" class="menu-details btn btn--melt" aria-haspopup="dialog" aria-controls="product-dialog">View details</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid" hidden></div>
+        <noscript>Enable JavaScript to browse the menu and view product details.</noscript>
+        <p class="notice">Photos, recipes and prices are illustrative.</p>
+      </div>
+    </section>
+    <section id="story" aria-labelledby="story-title">
+      <div class="story-copy">
+        <h2 id="story-title">Our <i>Story</i></h2>
+        <p>The idea for Maison Pomu began in Paris. Every morning on our walk for coffee, the smell of warm butter drew us into the same little bakery.</p>
+        <p>We wanted to bring that small pleasure home. A croissant on the way to work. A loaf big enough to pass around the table on Sunday morning.</p>
+        <a class="btn btn--melt" href="#products">Explore our products</a>
+      </div>
+      <img src="assets/boulangerie.webp" width="1254" height="1254" alt="Fresh bread and croissants on the bakery counter in the morning light" loading="lazy">
+    </section>
+    <section id="delivery" aria-labelledby="delivery-title">
+      <div>
+        <h2 id="delivery-title">Bakery <i>FAQs</i></h2>
+        <a class="cta" href="#products">View products <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How should I store and reheat the pastries?</summary>
+          <p>Croissants are best on the day of baking. Warm them at 160°C for 3–5 minutes. Freeze sourdough in slices to toast as needed. Refrigerate custard tarts promptly.</p>
+        </details>
+        <details>
+          <summary>Where can I find allergen information?</summary>
+          <p>Product details list ingredients and allergens for our sample recipes. Everything is made in a shared kitchen. Check ingredients and the risk of cross-contact with the bakery before eating.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div>
+      <a class="brand" href="#home"><img src="assets/maison-pomu.svg" width="228" height="84" alt="Maison Pomu"></a>
+      <p class="tagline">French Bakery &amp; Pastry Shop</p>
+    </div>
+    <div>
+      <h3>Visit us</h3>
+      <p>Soi Ari 1, Phaya Thai, Bangkok</p>
+      <p>Open daily, 08:00–18:00</p>
+      <a href="#delivery">Frequently asked questions</a>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p>Instagram / LINE &nbsp; @maisonpomu</p>
+      <p>Facebook &nbsp; Maison Pomu</p>
+      <p>bonjour@maisonpomu.example</p>
+    </div>
+    <div class="footer-base">
+      <small>Maison Pomu is a fictional bakery. The address and contact details are examples.</small>
+      <a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="product-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-inner">
+      <button class="icon close" data-close-dialog aria-label="Close product details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <div class="gallery">
+        <div id="dialog-thumbs" role="group" aria-label="Choose a product photo"></div>
+        <span id="dialog-counter" aria-live="polite"></span>
+      </div>
+      <div class="details">
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-short"></p>
+        <p id="dialog-description"></p>
+        <p id="dialog-price"></p>
+        <p id="dialog-ingredients"></p>
+        <p id="dialog-allergens"></p>
+        <p id="dialog-idea"></p>
+        <p id="dialog-note"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

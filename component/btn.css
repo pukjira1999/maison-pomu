@@ -1,0 +1,71 @@
+.btn{
+  --butter:#f2cd95;
+  --coffee:#40291f;
+  --cream:#fff2df;
+  --glide:cubic-bezier(.22,.78,.23,1);
+  display:inline-flex;position:relative;padding:0;border:0;background:none;
+  font:500 1.0625rem/1.78 Jost,sans-serif;color:#241711;text-decoration:none;
+  cursor:pointer;touch-action:manipulation;vertical-align:middle
+}
+.btn:focus-visible{outline:2px solid var(--cream);outline-offset:5px;box-shadow:none}
+.btn__face{
+  display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;
+  overflow:hidden;gap:2.4rem;padding:.78rem 1.55rem;background:var(--butter);
+  pointer-events:none;transition:background-color .35s,color .35s
+}
+.btn__label{white-space:pre}
+.btn__arrow{position:relative;display:block;width:1.9rem;height:1.5rem}
+.btn__arrow svg{
+  display:block;width:100%;height:100%;fill:none;stroke:currentColor;
+  stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round
+}
+.btn__face::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+
+/* Butter Melt */
+.btn--melt{--glide:cubic-bezier(.33,.55,.32,1);background:var(--butter)}
+.btn--melt .btn__melt{
+  position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--butter);
+  color:var(--cream);background:var(--coffee);clip-path:ellipse(0 140% at 0 100%);
+  transition:clip-path .82s var(--glide)
+}
+.btn--melt .btn__arrow{overflow:hidden}
+.btn--melt .btn__arrow svg{position:absolute;inset:0;transition:translate .76s var(--glide)}
+.btn--melt .btn__arrow svg+svg{left:-115%}
+.btn--melt:is(:focus-visible,.demo,.hovered):not(.reset) .btn__melt{clip-path:ellipse(145% 170% at 0 100%)}
+.btn--melt:is(:focus-visible,.demo,.hovered):not(.reset) svg{translate:115% 0}
+
+/* Golden Shine */
+.btn--shine .btn__face::before{
+  inset:-50% auto -50% 0;width:42%;transform:translateX(-160%) skewX(-27deg);
+  background:linear-gradient(90deg,transparent,#fff9decc 50%,transparent)
+}
+.btn--shine .btn__arrow{transform-origin:left;transition:scale .45s var(--glide)}
+.btn--shine:is(:focus-visible,.demo,.hovered):not(.reset) .btn__face{background-color:#ffdda8}
+.btn--shine:is(:focus-visible,.demo,.hovered):not(.reset) .btn__face::before{animation:btn-sweep .8s ease-in-out}
+.btn--shine:is(:focus-visible,.demo,.hovered):not(.reset) .btn__arrow{scale:1.33 1}
+@keyframes btn-sweep{to{transform:translateX(340%) skewX(-27deg)}}
+
+/* Text Rolling */
+.btn--roll .btn__label{display:flex;overflow:hidden}
+.btn--roll .btn__label span{
+  position:relative;transition:translate .39s var(--glide) var(--delay)
+}
+.btn--roll .btn__label span::after{content:attr(data-char);position:absolute;left:0;top:100%}
+.btn--roll .btn__arrow{transition:rotate .48s var(--glide)}
+.btn--roll:is(:focus-visible,.demo,.hovered):not(.reset) .btn__face{background-color:var(--cream)}
+.btn--roll:is(:focus-visible,.demo,.hovered):not(.reset) .btn__label span{translate:0 -100%}
+.btn--roll:is(:focus-visible,.demo,.hovered):not(.reset) .btn__arrow{rotate:-45deg}
+
+/* Magnetic Button */
+.btn--magnetic .btn__face,.btn--magnetic .btn__arrow{
+  transition:translate .55s cubic-bezier(.18,.92,.26,1.22),background-color .3s
+}
+.btn--magnetic:is(:focus-visible,.demo,.hovered):not(.reset) .btn__face{
+  translate:var(--mx,7px) var(--my,-4px);background-color:#ffdaa5;transition-duration:.15s
+}
+.btn--magnetic:is(:focus-visible,.demo,.hovered):not(.reset) .btn__arrow{
+  translate:calc(var(--mx,7px) * .65) calc(var(--my,-4px) * .7);transition-duration:.15s
+}
+@media(prefers-reduced-motion:reduce){
+  .btn *,.btn *::before{transition:none!important;animation:none!important;translate:none!important}
+}
